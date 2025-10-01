@@ -31,7 +31,7 @@
         import { getFirestore, collection, doc, addDoc, getDocs, onSnapshot, updateDoc, deleteDoc, query, where, serverTimestamp, orderBy, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // --- KONFIGURASI DINAMIS (JANGAN DIUBAH) ---
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : { apiKey: "dummy", authDomain: "dummy.firebaseapp.com", projectId: "dummy" };
+        const firebaseConfig = typeof _firebase_config !== 'undefined' ? JSON.parse(_firebase_config) : { apiKey: "dummy", authDomain: "dummy.firebaseapp.com", projectId: "dummy" };
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-theater-app';
         const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : undefined;
 
@@ -41,13 +41,13 @@
         const auth = getAuth(app);
 
         // --- REFERENSI KOLEKSI ---
-        const membersCol = collection(db, `artifacts/${appId}/public/data/members`);
-        const scheduleCol = collection(db, `artifacts/${appId}/public/data/schedule`);
-        const attendanceCol = collection(db, `artifacts/${appId}/public/data/attendance`);
-        const forumCol = collection(db, `artifacts/${appId}/public/data/forum`);
-        const scriptsCol = collection(db, `artifacts/${appId}/public/data/scripts`);
-        const galleryCol = collection(db, `artifacts/${appId}/public/data/gallery`);
-        const announcementsCol = collection(db, `artifacts/${appId}/public/data/announcements`);
+        const membersCol = collection(db, artifacts/${appId}/public/data/members);
+        const scheduleCol = collection(db, artifacts/${appId}/public/data/schedule);
+        const attendanceCol = collection(db, artifacts/${appId}/public/data/attendance);
+        const forumCol = collection(db, artifacts/${appId}/public/data/forum);
+        const scriptsCol = collection(db, artifacts/${appId}/public/data/scripts);
+        const galleryCol = collection(db, artifacts/${appId}/public/data/gallery);
+        const announcementsCol = collection(db, artifacts/${appId}/public/data/announcements);
 
 
         // --- STATE APLIKASI ---
@@ -87,7 +87,7 @@
             notification: () => {
                 if (!state.notification.message) return '';
                 const bgColor = state.notification.type === 'success' ? 'bg-green-600' : 'bg-red-600';
-                return `<div class="fixed top-5 right-5 ${bgColor} text-white py-2 px-4 rounded-md shadow-lg z-50">${state.notification.message}</div>`;
+                return <div class="fixed top-5 right-5 ${bgColor} text-white py-2 px-4 rounded-md shadow-lg z-50">${state.notification.message}</div>;
             },
             
             login: () => `
@@ -127,7 +127,7 @@
                             <p class="text-gray-400">Selamat datang, ${state.currentUser.nama}!</p>
                         </div>
                          <div class="flex items-center space-x-4">
-                            ${state.currentUser.role === 'user' ? `<div class="bg-yellow-400 text-gray-900 font-bold py-2 px-4 rounded-lg">Poin: ${state.currentUser.poin || 0}</div>` : ''}
+                            ${state.currentUser.role === 'user' ? <div class="bg-yellow-400 text-gray-900 font-bold py-2 px-4 rounded-lg">Poin: ${state.currentUser.poin || 0}</div> : ''}
                             <button onclick="window.app.logout()" class="bg-red-600 text-white font-bold py-2 px-4 rounded-md hover:bg-red-700">Keluar</button>
                         </div>
                     </header>
@@ -193,7 +193,7 @@
                 return UI.dashboard('Dashboard Anggota', content);
             },
             
-            backButton: (targetView) => `<button onclick="window.app.navigateTo('${targetView}')" class="mb-4 bg-gray-600 text-gray-200 font-bold py-2 px-4 rounded-md hover:bg-gray-500">&larr; Kembali</button>`,
+            backButton: (targetView) => <button onclick="window.app.navigateTo('${targetView}')" class="mb-4 bg-gray-600 text-gray-200 font-bold py-2 px-4 rounded-md hover:bg-gray-500">&larr; Kembali</button>,
 
             manageMembers: () => {
                 const memberRows = state.members.map(member => `
@@ -267,7 +267,7 @@
                 const today = new Date();
                 today.setHours(0,0,0,0);
                 const upcomingSchedule = state.schedule.filter(s => s.tanggal.seconds * 1000 >= today.getTime());
-                const scheduleOptions = upcomingSchedule.map(s => `<option value="${s.id}">${s.nama} - ${new Date(s.tanggal.seconds * 1000).toLocaleDateString('id-ID')}</option>`).join('');
+                const scheduleOptions = upcomingSchedule.map(s => <option value="${s.id}">${s.nama} - ${new Date(s.tanggal.seconds * 1000).toLocaleDateString('id-ID')}</option>).join('');
                 
                 const content = `
                     ${UI.backButton('userDashboard')}
@@ -286,7 +286,7 @@
             },
 
             viewAttendance: () => {
-                const scheduleOptions = state.schedule.map(s => `<option value="${s.id}">${s.nama} - ${new Date(s.tanggal.seconds * 1000).toLocaleDateString('id-ID')}</option>`).join('');
+                const scheduleOptions = state.schedule.map(s => <option value="${s.id}">${s.nama} - ${new Date(s.tanggal.seconds * 1000).toLocaleDateString('id-ID')}</option>).join('');
                 const content = `
                     ${UI.backButton('adminDashboard')}
                     <h2 class="text-2xl font-bold text-white mb-4">Rekap Absensi Anggota</h2>
@@ -502,7 +502,7 @@
 
             let viewHtml = '';
             if (state.isLoading) {
-                viewHtml = `<div class="text-yellow-400 font-brand text-2xl animate-pulse">Memuat Aplikasi RAJAWALIKU...</div>`;
+                viewHtml = <div class="text-yellow-400 font-brand text-2xl animate-pulse">Memuat Aplikasi RAJAWALIKU...</div>;
             } else {
                 switch (state.currentView) {
                     case 'login': viewHtml = UI.login(); break;
@@ -650,7 +650,7 @@
                     scheduleId: scheduleId,
                     timestamp: serverTimestamp()
                 });
-                const memberDoc = doc(db, `artifacts/${appId}/public/data/members/${state.currentUser.id}`);
+                const memberDoc = doc(db, artifacts/${appId}/public/data/members/${state.currentUser.id});
                 await updateDoc(memberDoc, { poin: increment(5) });
                 state.currentUser.poin += 5;
                 
@@ -708,10 +708,10 @@
         }
         
         async function addPoints(memberId, amount) {
-            const memberDoc = doc(db, `artifacts/${appId}/public/data/members/${memberId}`);
+            const memberDoc = doc(db, artifacts/${appId}/public/data/members/${memberId});
             try {
                 await updateDoc(memberDoc, { poin: increment(amount) });
-                showNotification(`Berhasil menambahkan ${amount} poin.`, "success");
+                showNotification(Berhasil menambahkan ${amount} poin., "success");
             } catch (error) {
                  showNotification("Gagal menambah poin.", "error");
             }
@@ -763,7 +763,7 @@
         
         async function deleteScript(id) {
             if (window.confirm("Yakin ingin menghapus naskah ini?")) {
-                await deleteDoc(doc(db, `artifacts/${appId}/public/data/scripts/${id}`));
+                await deleteDoc(doc(db, artifacts/${appId}/public/data/scripts/${id}));
                 showNotification("Naskah dihapus.", "success");
             }
         }
@@ -797,7 +797,7 @@
 
         async function deleteImage(id) {
             if (window.confirm("Yakin ingin menghapus foto ini?")) {
-                await deleteDoc(doc(db, `artifacts/${appId}/public/data/gallery/${id}`));
+                await deleteDoc(doc(db, artifacts/${appId}/public/data/gallery/${id}));
                 showNotification("Foto dihapus.", "success");
             }
         }
@@ -820,20 +820,20 @@
 
         async function deleteAnnouncement(id){
             if (window.confirm("Yakin ingin menghapus pengumuman ini?")) {
-                 await deleteDoc(doc(db, `artifacts/${appId}/public/data/announcements/${id}`));
+                 await deleteDoc(doc(db, artifacts/${appId}/public/data/announcements/${id}));
                 showNotification("Pengumuman dihapus.", "success");
             }
         }
 
         async function toggleMemberStatus(memberId, newStatus) {
-            const memberDoc = doc(db, `artifacts/${appId}/public/data/members/${memberId}`);
+            const memberDoc = doc(db, artifacts/${appId}/public/data/members/${memberId});
             await updateDoc(memberDoc, { aktif: newStatus });
-            showNotification(`Status anggota berhasil diubah.`, "success");
+            showNotification(Status anggota berhasil diubah., "success");
         }
 
         async function deleteSchedule(scheduleId) {
             if (window.confirm("Apakah Anda yakin ingin menghapus jadwal ini?")) {
-                await deleteDoc(doc(db, `artifacts/${appId}/public/data/schedule/${scheduleId}`));
+                await deleteDoc(doc(db, artifacts/${appId}/public/data/schedule/${scheduleId}));
                 showNotification("Jadwal berhasil dihapus.", "success");
             }
         }
@@ -881,11 +881,11 @@
             state.game.isActive = false;
             
             if (state.game.score > 0) {
-                const memberDoc = doc(db, `artifacts/${appId}/public/data/members/${state.currentUser.id}`);
+                const memberDoc = doc(db, artifacts/${appId}/public/data/members/${state.currentUser.id});
                 try {
                     await updateDoc(memberDoc, { poin: increment(state.game.score) });
                     state.currentUser.poin += state.game.score;
-                    showNotification(`Game selesai! Kamu mendapatkan ${state.game.score} poin.`, "success");
+                    showNotification(Game selesai! Kamu mendapatkan ${state.game.score} poin., "success");
                 } catch (error) {
                     showNotification("Gagal menyimpan skormu.", "error");
                 }
